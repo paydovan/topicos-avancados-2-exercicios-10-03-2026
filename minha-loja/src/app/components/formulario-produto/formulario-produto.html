@@ -1,0 +1,30 @@
+<div class="formulario-container">
+    <h3>Cadastro de Produto</h3>
+
+    <div class="form-group">
+        <label>Nome:</label>
+        <input type="text" [(ngModel)]="nome" placeholder="Digite o nome do produto">
+    </div>
+
+    <div class="form-group">
+        <label>Preço:</label>
+        <input type="number" [(ngModel)]="preco" placeholder="Digite o preço">
+    </div>
+
+    <p style="min-height: 24px;">Você está cadastrando: <strong>{{ nome }}</strong></p>
+
+    <button (click)="salvar()" [disabled]="!nome.trim()">Salvar</button>
+</div>
+
+@if (produtos.length > 0) {
+<div class="lista-container">
+    <h4>Produtos Cadastrados</h4>
+    <ul>
+        @for (produto of produtos; track $index) {
+        <li [class.caro]="produto.preco > 500">
+            {{ produto.nome }} - {{ produto.preco | currency:'BRL' }}
+        </li>
+        }
+    </ul>
+</div>
+}

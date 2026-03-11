@@ -1,0 +1,8 @@
+<div class="card-produto" style="border: 1px solid #ccc; padding: 16px; margin-bottom: 16px; border-radius: 8px;">
+  <h3>{{ nome() }}</h3>
+  <p>Preço: {{ preco() | currency:'BRL' }}</p>
+  <p>{{ disponivel() ? 'Em estoque' : 'Indisponível' }}</p>
+  @if (disponivel()) {
+    <button (click)="onComprar()">Comprar</button>
+  }
+</div>

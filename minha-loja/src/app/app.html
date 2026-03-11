@@ -1,0 +1,25 @@
+<app-header></app-header>
+<main style="padding: 20px;">
+
+    <app-formulario-produto></app-formulario-produto>
+
+    <hr style="margin: 32px 0;">
+
+    <h2>Produtos</h2>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <!-- Produto 1: Completo e disponível -->
+        <app-card-produto nome="Notebook Samsung" [preco]="4500" [disponivel]="true"
+            (comprar)="onComprarProduto($event)">
+        </app-card-produto>
+
+        <!-- Produto 2: Indisponível -->
+        <app-card-produto nome="Monitor Dell" [preco]="1200" [disponivel]="false" (comprar)="onComprarProduto($event)">
+        </app-card-produto>
+
+        <!-- Produto 3: Usando os valores padrão (preço 0, disponível true) -->
+        <app-card-produto nome="Cadeira Office" (comprar)="onComprarProduto($event)">
+        </app-card-produto>
+    </div>
+</main>
+<app-home></app-home>
+<app-footer></app-footer>
